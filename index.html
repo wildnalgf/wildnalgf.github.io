@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildan Maulana Al Ghifari — Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b;
+            color: #f4f4f5;
+            /* Background pola titik halus ala kanvas Figma/Linear */
+            background-image: radial-gradient(#27272a 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Bento Card dengan efek spotlight mengikuti mouse */
+        .bento-card {
+            position: relative;
+            background: rgba(18, 18, 21, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            transition: border-color 0.3s ease, transform 0.25s ease;
+        }
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(16, 185, 129, 0.09),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+        .bento-card:hover {
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+        @media print {
+            body { background: #09090b !important; -webkit-print-color-adjust: exact; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Top Floating Navbar -->
+    <nav class="sticky top-4 z-50 max-w-4xl mx-auto px-4 no-print">
+        <div class="flex items-center justify-between px-5 py-3 rounded-2xl bg-zinc-900/80 backdrop-blur-xl border border-white/10 shadow-2xl">
+            <a href="#" class="flex items-center gap-2.5">
+                <img src="foto.jpg" alt="Wildan" class="w-7 h-7 rounded-full object-cover ring-1 ring-white/20">
+                <span class="font-bold tracking-tight text-sm text-white">wildnalgf<span class="text-emerald-400">.dev</span></span>
+            </a>
+
+            <div class="hidden sm:flex items-center gap-6 text-xs font-medium text-zinc-400">
+                <a href="#projects" class="hover:text-white transition">Projects</a>
+                <a href="#stack" class="hover:text-white transition">Tech Stack</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
+            </div>
+
+            <button onclick="window.print()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-semibold transition">
+                <span>Export PDF</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Bento Grid Container -->
+    <main class="max-w-4xl mx-auto px-4 pt-10 pb-20 space-y-4">
+
+        <!-- ROW 1: Hero Bento (Profil + Terminal Interaktif) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            
+            <!-- Kotak Profil Utama (7 kolom) -->
+            <div class="bento-card md:col-span-7 p-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-4">
+                            <img src="foto.jpg" alt="Wildan Maulana Al Ghifari" class="w-16 h-16 rounded-2xl object-cover border border-white/15 shadow-lg">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-mono mb-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    Available for work
+                                </div>
+                                <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                                    Wildan Maulana Al Ghifari
+                                </h1>
+                                <p class="text-xs font-mono text-zinc-400 mt-0.5">Informatics Engineering</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-[15px] text-zinc-300 leading-relaxed">
+                        Fokus membangun sistem backend, arsitektur basis data relasional, dan aplikasi web yang cepat & terstruktur. Suka ngulik optimasi query SQL dan otomasi data.
+                    </p>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-white/[0.06] flex flex-wrap items-center gap-3 no-print">
+                    <a href="#projects" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition">
+                        Explore Projects ↓
+                    </a>
+                    <a href="https://github.com/wildnalgf" target="_blank" class="px-4 py-2 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 border border-white/10 text-zinc-200 font-medium text-xs transition flex items-center gap-2">
+                        <i class="devicon-github-original"></i> GitHub
+                    </a>
+                    <a href="https://instagram.com/wildnalgf" target="_blank" class="px-4 py-2 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 border border-white/10 text-zinc-200 font-medium text-xs transition">
+                        Instagram ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kotak Terminal SQL Interaktif (5 kolom) -->
+            <div class="bento-card md:col-span-5 p-5 flex flex-col justify-between bg-zinc-950/90 font-mono text-xs">
+                <div>
+                    <!-- Window Controls -->
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.06]">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                        </div>
+                        <span class="text-[11px] text-zinc-500">wildan@db-server:~</span>
+                    </div>
+
+                    <!-- Isi Terminal -->
+                    <div id="terminal-output" class="space-y-2 text-zinc-300 leading-relaxed">
+                        <p class="text-zinc-500">$ mysql -u wildan -p portfolio_db</p>
+                        <p><span class="text-emerald-400">SELECT</span> role, focus <span class="text-emerald-400">FROM</span> profile;</p>
+                        <div class="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-[11px] text-zinc-300">
+                            <p>• Backend & Web Dev</p>
+                            <p>• Relational DB Design</p>
+                            <p>• OOP & Data Automation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Run Query -->
+                <button onclick="runDemoQuery()" class="no-print mt-4 w-full py-2 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-emerald-400 hover:text-emerald-300 text-[11px] flex items-center justify-between transition">
+                    <span>▶ Run: SHOW TABLES;</span>
+                    <span class="text-zinc-500">Click</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ROW 2: Tech Stack Strip -->
+        <div id="stack" class="bento-card p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Tech Stack & Tools</h2>
+                    <p class="text-xs text-zinc-500 mt-0.5">Teknologi yang sering dipakai dalam pengembangan sistem</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/[0.07] text-xs font-medium text-zinc-200">
+                        <i class="devicon-mysql-plain colored text-base"></i> MySQL
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/[0.07] text-xs font-medium text-zinc-200">
+                        <i class="devicon-postgresql-plain colored text-base"></i> PostgreSQL
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/[0.07] text-xs font-medium text-zinc-200">
+                        <i class="devicon-java-plain colored text-base"></i> Java OOP
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/[0.07] text-xs font-medium text-zinc-200">
+                        <i class="devicon-python-plain colored text-base"></i> Python
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/[0.07] text-xs font-medium text-zinc-200">
+                        <i class="devicon-javascript-plain colored text-base"></i> JavaScript
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/[0.07] text-xs font-medium text-zinc-200">
+                        <i class="devicon-tailwindcss-original colored text-base"></i> Tailwind
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/[0.07] text-xs font-medium text-zinc-200">
+                        <i class="devicon-git-plain colored text-base"></i> Git
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 3: Projects Bento Grid (Asimetris biar gak membosankan) -->
+        <section id="projects" class="pt-4 space-y-4">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-sm font-semibold text-zinc-200">Featured Projects</h2>
+                <a href="https://github.com/wildnalgf" target="_blank" class="text-xs font-mono text-zinc-400 hover:text-emerald-400 transition">
+                    github.com/wildnalgf ↗
+                </a>
+            </div>
+
+            <!-- Baris Proyek 1: 1 Kotak Lebar (7 col) + 1 Kotak Sedang (5 col) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <!-- Project 1 (Highlight) -->
+                <div class="bento-card md:col-span-7 p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-mono text-[11px]">Database & Web</span>
+                            <a href="https://github.com/wildnalgf" target="_blank" class="text-zinc-500 hover:text-white transition text-xs font-mono">Source ↗</a>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition">
+                            Sistem Inventaris & Manajemen Gudang
+                        </h3>
+                        <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                            Perancangan ERD, normalisasi tabel hingga 3NF, dan aplikasi web CRUD untuk memantau stok barang, supplier, serta laporan mutasi masuk-keluar secara real-time.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2 font-mono text-[11px] text-zinc-400">
+                        <span class="px-2 py-0.5 rounded bg-white/[0.04]">MySQL</span>
+                        <span class="px-2 py-0.5 rounded bg-white/[0.04]">PHP</span>
+                        <span class="px-2 py-0.5 rounded bg-white/[0.04]">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bento-card md:col-span-5 p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 font-mono text-[11px]">Relational DB</span>
+                            <a href="https://github.com/wildnalgf" target="_blank" class="text-zinc-500 hover:text-white transition text-xs font-mono">Source ↗</a>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-blue-300 transition">
+                            Arsitektur Database Akademik
+                        </h3>
+                        <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                            Skema database relasional untuk pengelolaan KRS, nilai mahasiswa, jadwal kuliah, serta optimasi query menggunakan indexing & view.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2 font-mono text-[11px] text-zinc-400">
+                        <span class="px-2 py-0.5 rounded bg-white/[0.04]">PostgreSQL</span>
+                        <span class="px-2 py-0.5 rounded bg-white/[0.04]">SQL Optimization</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris Proyek 2: 3 Kotak Sejajar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Project 3 -->
+                <div class="bento-card p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-mono text-amber-400">Java OOP</span>
+                            <a href="https://github.com/wildnalgf" target="_blank" class="text-zinc-500 hover:text-white text-xs">↗</a>
+                        </div>
+                        <h3 class="text-base font-bold text-white group-hover:text-amber-300 transition">
+                            Sistem Perpustakaan
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            Aplikasi desktop berbasis OOP untuk sirkulasi peminjaman buku, kalkulasi denda otomatis, dan pencarian katalog terintegrasi JDBC.
+                        </p>
+                    </div>
+                    <div class="mt-5 font-mono text-[11px] text-zinc-500">Java · JDBC · MySQL</div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bento-card p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-mono text-purple-400">Backend API</span>
+                            <a href="https://github.com/wildnalgf" target="_blank" class="text-zinc-500 hover:text-white text-xs">↗</a>
+                        </div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition">
+                            REST API Arus Kas
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            Backend service untuk mencatat pemasukan dan pengeluaran harian lengkap dengan autentikasi JWT dan rekap bulanan.
+                        </p>
+                    </div>
+                    <div class="mt-5 font-mono text-[11px] text-zinc-500">Node.js · Express · SQL</div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="bento-card p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-mono text-cyan-400">Automation</span>
+                            <a href="https://github.com/wildnalgf" target="_blank" class="text-zinc-500 hover:text-white text-xs">↗</a>
+                        </div>
+                        <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition">
+                            CSV Cleaner & Importer
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            Script Python untuk membersihkan data duplikat dari file Excel/CSV dan melakukan migrasi massal ke tabel SQL.
+                        </p>
+                    </div>
+                    <div class="mt-5 font-mono text-[11px] text-zinc-500">Python · Pandas · MySQL</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 4: Contact Footer Bento -->
+        <section id="contact" class="pt-4">
+            <div class="bento-card p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Tertarik berkolaborasi?</h2>
+                    <p class="text-sm text-zinc-400 mt-1">
+                        Terbuka untuk diskusi proyek database, web development, atau peluang magang.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0 no-print">
+                    <a href="https://github.com/wildnalgf" target="_blank" class="px-4 py-2.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 font-semibold text-xs transition">
+                        GitHub (@wildnalgf)
+                    </a>
+                    <a href="https://instagram.com/wildnalgf" target="_blank" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white font-medium text-xs transition">
+                        Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Copyright -->
+        <footer class="pt-6 pb-4 text-center text-xs font-mono text-zinc-600">
+            © 2026 Wildan Maulana Al Ghifari
+        </footer>
+
+    </main>
+
+    <!-- Script Interaktif (Spotlight Hover + Terminal Demo) -->
+    <script>
+        // 1. Efek spotlight cahaya mengikuti gerakan mouse di setiap bento card
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // 2. Interaksi klik pada terminal SQL
+        let toggled = false;
+        function runDemoQuery() {
+            const output = document.getElementById('terminal-output');
+            if (!toggled) {
+                output.innerHTML = `
+                    <p class="text-zinc-500">$ SHOW TABLES;</p>
+                    <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300 space-y-1">
+                        <p>+------------------------+</p>
+                        <p>| Tables_in_portfolio_db |</p>
+                        <p>+------------------------+</p>
+                        <p>| inventaris_gudang      |</p>
+                        <p>| siakad_relational      |</p>
+                        <p>| rest_api_keuangan      |</p>
+                        <p>+------------------------+</p>
+                    </div>
+                    <p class="text-[11px] text-zinc-500">3 rows in set (0.00 sec)</p>
+                `;
+            } else {
+                output.innerHTML = `
+                    <p class="text-zinc-500">$ mysql -u wildan -p portfolio_db</p>
+                    <p><span class="text-emerald-400">SELECT</span> role, focus <span class="text-emerald-400">FROM</span> profile;</p>
+                    <div class="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-[11px] text-zinc-300">
+                        <p>• Backend & Web Dev</p>
+                        <p>• Relational DB Design</p>
+                        <p>• OOP & Data Automation</p>
+                    </div>
+                `;
+            }
+            toggled = !toggled;
+        }
+    </script>
+</body>
+</html>
